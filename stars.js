@@ -50,10 +50,10 @@ newPuzzle()
 
 // Only show the fixed US store URL once Apple returns this app publicly.
 async function checkListing() {
-  for (const path of ['us/lookup?id=6836233886','lookup?id=6836233886&country=US&entity=software']) {
+  for (const path of ['lookup?id=6836233886','us/lookup?id=6836233886']) {
     try {
       const response = await fetch('https://itunes.apple.com/' + path, {
-        referrerPolicy:'no-referrer', signal:AbortSignal.timeout(8000)
+        signal:AbortSignal.timeout(8000)
       })
       if (!response.ok) continue
       const data = await response.json()
@@ -65,3 +65,4 @@ async function checkListing() {
   }
 }
 checkListing()
+
