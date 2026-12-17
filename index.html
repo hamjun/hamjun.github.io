@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jun Ham — Software Engineer at Microsoft</title>
 <meta name="description" content="Jun Ham builds distributed systems and deployment tools for Azure Compute at Microsoft. Explore his experience, selected projects and résumé.">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="mark.svg">
 <body id="top" class="dark">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -13,32 +13,59 @@
 <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.15c-3.25.71-3.93-1.38-3.93-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.21 1.79 1.21 1.04 1.79 2.73 1.27 3.4.97.1-.76.4-1.27.74-1.56-2.6-.3-5.32-1.3-5.32-5.76 0-1.28.45-2.32 1.2-3.14-.12-.3-.52-1.5.12-3.1 0 0 .98-.32 3.2 1.19a11 11 0 0 1 5.84 0c2.23-1.51 3.2-1.19 3.2-1.19.64 1.6.24 2.8.12 3.1.75.82 1.2 1.86 1.2 3.14 0 4.47-2.73 5.46-5.33 5.75.42.36.8 1.07.8 2.17v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
 </svg>
 <header><a href="#top" class="brand" aria-label="Jun Ham home">JH<span>.</span></a>
-<nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<nav><a href="#experience">Experience</a><a href="#stars">Counting Stars</a><a href="#contact">Contact</a></nav>
 <button id="theme" aria-label="Toggle dark mode" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button></header>
 <main>
 <section class="hero">
 <div><div class="eyebrow"><i></i> Software Engineer</div>
 <h1>Jun Ham<span>.</span></h1>
-<div class="role">Building Azure at <svg class="ms"><use href="#ms"/></svg> <strong>Microsoft</strong></div>
-<p>I help millions of Azure machines start up and stay up to date. My side projects are a little closer to home, like organizing volleyball games.</p>
+<div class="role">Working at <svg class="ms"><use href="#ms"/></svg> <strong>Microsoft</strong></div>
+<p>I love board games, traveling, and figuring things out. Give me a tricky problem to solve or a new city to explore and I’m happy.</p>
 <div class="links"><a class="primary" href="Jun-Ham-Resume.pdf" target="_blank">View résumé <svg><use href="#arrow"/></svg></a>
 <a aria-label="GitHub" href="https://github.com/hamjun"><svg><use href="#git"/></svg></a>
 <a aria-label="LinkedIn" href="https://www.linkedin.com/in/ham-jun/"><svg viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4 9h3.4v11H4ZM4 5.6a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0ZM10 9v11h3.4v-5.6c0-3.2 3.7-3.5 3.7 0V20h3.4v-6.6c0-5.6-5.1-5.4-7.2-3V9Z"/></svg></a>
 <a aria-label="Email Jun" href="mailto:hamjun7@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a></div></div>
-<figure aria-label="Travel photos"><img src="jun.jpg" alt="Jun in sunglasses by the ocean"><img hidden src="taiwan.jpg" alt="Jun beside a coastal rock formation">
+<figure aria-label="Travel photos"><img src="taiwan.jpg" alt="Jun beside a coastal rock formation"><img hidden src="jun.jpg" alt="Jun in sunglasses by the ocean">
 <figcaption><span aria-live="polite">01 / 02</span><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></figcaption></figure>
 </section>
 <section class="split" id="experience"><h2>Experience<span>.</span></h2><div>
 <details open><summary><svg class="ms"><use href="#ms"/></svg><div>Microsoft<small>Software Engineer</small></div><time>Jul 2024 – Present</time></summary>
-<p>I own a C++ agent that starts and manages services on Azure Compute. I led a project to move startup services into containers and built checks that keep host and VM updates in the right order.</p><p>I also build AI tools that help on-call engineers trace incidents using process state, telemetry and recovery signals.</p></details>
-<details><summary><b>DW</b><div>DriveWealth<small>Software Engineer</small></div><time>Jan 2023 – Feb 2024</time></summary><p>I built more than 15 Go and Java APIs for our expansion into Singapore. I also automated financial reconciliation and tax document delivery on AWS.</p></details>
-<details><summary><b>BA</b><div>Boeing<small>Software Engineer</small></div><time>Aug 2021 – Sep 2022</time></summary><p>I built Java services for satellite communications, moved parts of a monolith into microservices and developed a relay for high-volume messaging with ActiveMQ and WebSockets.</p></details>
-<details><summary><b>CS</b><div>SOCCCD<small>Computer Science Instructor</small></div><time>Oct 2017 – May 2019</time></summary><p>At South Orange County Community College District, I helped more than 20 students a week work through algorithms, data structures and debugging.</p></details>
+<ul>
+<li>Own the C++ software that starts and manages services on Azure Compute machines.</li>
+<li>Led a project to move startup services into containers to reduce boot time.</li>
+<li>Managed software rollouts to millions of hosts and virtual machines, adding checks to keep updates in the right order.</li>
+<li>Built AI tools that help on-call engineers trace the cause of incidents using logs and telemetry.</li>
+<li>Mentored a new teammate and wrote a debugging guide for tests that fail intermittently.</li>
+</ul></details>
+<details><summary><img class="employer" src="drivewealth.png" alt=""><div>DriveWealth<small>Software Engineer</small></div><time>Jan 2023 – Feb 2024</time></summary>
+<ul>
+<li>Built 15+ APIs in Go and Java to support expansion into Singapore, helping increase API traffic by 13%.</li>
+<li>Automated financial reconciliation reports with Go and Apache Airflow.</li>
+<li>Built a tax document delivery system on AWS that eliminated third-party processing fees.</li>
+<li>Led responses to production incidents and supported services running on Kubernetes.</li>
+</ul></details>
+<details><summary><img class="employer" src="boeing.ico" alt=""><div>Boeing<small>Software Engineer</small></div><time>Aug 2021 – Sep 2022</time></summary>
+<ul>
+<li>Built Java services for U.S. Air Force satellite communications.</li>
+<li>Moved two services out of a larger application into independent Spring Boot services.</li>
+<li>Built an ActiveMQ and WebSocket relay to stream satellite updates to a web app.</li>
+<li>Designed JSON schemas and wrote SQL stored procedures.</li>
+</ul></details>
+<details><summary><img class="employer" src="socccd.svg" alt=""><div>SOCCCD<small>Computer Science Instructor</small></div><time>Oct 2017 – May 2019</time></summary>
+<ul>
+<li>Coached more than 20 students each week on algorithms and data structures at South Orange County Community College District.</li>
+<li>Reviewed students’ code with them and helped them track down bugs.</li>
+</ul></details>
 </div></section>
-<section class="split" id="projects"><h2>Projects<span>.</span></h2><div>
-<a class="project" href="https://github.com/hamjun/VolleyballPoll2"><div>Poll Studio<small>A group voting app for organizing volleyball games.</small></div><svg><use href="#arrow"/></svg></a>
-<a class="project" href="https://github.com/joycele/Web-Search-Engine"><div>Web Search Engine<small>A Python crawler and inverted index for searching web pages.</small></div><svg><use href="#arrow"/></svg></a>
-<a class="project" href="https://github.com/hamjun/fitnessApp"><div>HealthClock<small>A React Native exercise app with locally saved settings.</small></div><svg><use href="#arrow"/></svg></a>
+<section class="split" id="stars"><h2>Counting Stars<span>.</span></h2>
+<div class="sky">
+<div><h3>Can you make ten?</h3>
+<p>Counting Stars is my puzzle game about finding groups of stars that add up to ten. Here’s a little round to try.</p>
+<p>Tap two opposite corners of a box. Count every number inside, including the corners.</p>
+<a hidden id="store" href="https://apps.apple.com/us/app/id6836233886">Download on the App Store ↗</a></div>
+<div class="preview"><div id="board" role="group" aria-label="Counting Stars sample puzzle"></div>
+<div id="score" role="status">Pick a star to start.</div>
+<button id="again">New puzzle ↻</button></div>
 </div></section>
 <section class="split" id="contact"><h2>Contact<span>.</span></h2><div><a class="project" href="mailto:hamjun7@gmail.com">hamjun7@gmail.com <svg><use href="#arrow"/></svg></a></div></section>
 </main><footer>© Jun Ham <a href="#top">Back to top ↑</a></footer>
@@ -56,6 +83,8 @@ document.querySelectorAll('figure button').forEach(button=>button.onclick=()=>{
  document.querySelector('figcaption span').textContent=photos[0].hidden?'02 / 02':'01 / 02'
 })
 </script>
+<script src="stars.js"></script>
 </body></html>
+
 
 
