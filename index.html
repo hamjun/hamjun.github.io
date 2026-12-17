@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jun Ham — Software Engineer at Microsoft</title>
 <meta name="description" content="Jun Ham builds distributed systems and deployment tools for Azure Compute at Microsoft. Explore his experience, selected projects and résumé.">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="icon" href="mark.svg">
 <body id="top" class="dark">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -21,7 +21,12 @@
 <h1>Jun Ham<span>.</span></h1>
 <div class="role">Working at <svg class="ms"><use href="#ms"/></svg> <strong>Microsoft</strong></div>
 <p>I love board games, traveling, and figuring things out. Give me a tricky problem to solve or a new city to explore and I’m happy.</p>
-<div class="links"><a class="primary" href="Jun-Ham-Resume.pdf" target="_blank">View résumé <svg><use href="#arrow"/></svg></a>
+<div class="links"><button class="primary" id="resume-button" aria-haspopup="dialog" aria-controls="resumes">View résumé <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<dialog id="resumes" aria-labelledby="resume-title">
+<form method="dialog"><h2 id="resume-title">Choose a résumé<span>.</span></h2><button aria-label="Close" autofocus>×</button></form>
+<a href="Jun_Ham_Backend_Resume.pdf" target="_blank" rel="noopener"><div>Backend<small>APIs, microservices, and distributed systems</small></div><svg><use href="#arrow"/></svg></a>
+<a href="Jun_Ham_Infrastructure_Resume.pdf" target="_blank" rel="noopener"><div>Infrastructure<small>Cloud reliability and deployment automation</small></div><svg><use href="#arrow"/></svg></a>
+</dialog>
 <a aria-label="GitHub" href="https://github.com/hamjun"><svg><use href="#git"/></svg></a>
 <a aria-label="LinkedIn" href="https://www.linkedin.com/in/ham-jun/"><svg viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4 9h3.4v11H4ZM4 5.6a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0ZM10 9v11h3.4v-5.6c0-3.2 3.7-3.5 3.7 0V20h3.4v-6.6c0-5.6-5.1-5.4-7.2-3V9Z"/></svg></a>
 <a aria-label="Email Jun" href="mailto:hamjun7@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a></div></div>
@@ -70,6 +75,14 @@
 <section class="split" id="contact"><h2>Contact<span>.</span></h2><div><a class="project" href="mailto:hamjun7@gmail.com">hamjun7@gmail.com <svg><use href="#arrow"/></svg></a></div></section>
 </main><footer>© Jun Ham <a href="#top">Back to top ↑</a></footer>
 <script>
+const picker = document.querySelector('#resumes')
+document.querySelector('#resume-button').onclick = () => picker.showModal()
+picker.addEventListener('click', event => {
+  if (event.target.closest('a')) picker.close()
+  if (event.target !== picker) return
+  const box = picker.getBoundingClientRect()
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) picker.close()
+})
 const theme=document.querySelector('#theme')
 function setTheme(dark){
  document.body.classList.toggle('dark',dark)
