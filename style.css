@@ -81,6 +81,7 @@ details li::marker{color:var(--accent)}
 .sky{display:grid;grid-template-columns:1fr 244px;align-items:center;gap:24px;background:radial-gradient(ellipse at 85% 5%,#58448c,#222145 65%,#1a1c36);color:#fff9ef;border-radius:24px;padding:30px}
 .sky h3{font-size:25px;letter-spacing:-.04em;margin:0}
 .sky p{color:#e3dff8;margin:12px 0;line-height:1.5}
+#coming-soon{font-size:14px;color:#ffc4ab;font-weight:550}
 #store{color:#ffaf98;font-weight:650}
 .preview{text-align:center}
 #board{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);width:min(100%,244px);aspect-ratio:4/3;margin:auto;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}

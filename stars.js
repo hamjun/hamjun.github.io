@@ -140,6 +140,7 @@ async function checkListing() {
       if (!response.ok) continue
       const data = await response.json()
       if (data.results.some(app => app.trackId === 6836233886 && app.kind === 'software')) {
+        document.querySelector('#coming-soon').hidden = true
         document.querySelector('#store').hidden = false
       }
       return
