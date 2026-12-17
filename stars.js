@@ -2,14 +2,14 @@ const board = document.querySelector('#board')
 const score = document.querySelector('#score')
 const again = document.querySelector('#again')
 const hint = document.querySelector('#hint')
-// Each layout has adjacent pairs and stays solvable after any legal rectangle.
+// A mix of pairs, triples and squares, checked for dead ends after every legal move.
 const puzzles = [
-  [2,8,1,9, 2,8,6,4, 4,6,7,3],
-  [7,3,8,2, 2,8,9,1, 4,6,5,5],
-  [9,1,9,1, 4,6,8,2, 4,6,7,3],
-  [4,6,7,3, 2,8,1,9, 6,4,9,1],
-  [7,3,4,6, 4,6,8,2, 2,8,9,1],
-  [1,9,6,4, 2,8,9,1, 2,8,3,7]
+  [2, 8, 5, 8, 9, 1, 5, 2, 2, 8, 6, 4],
+  [6, 4, 9, 1, 2, 5, 7, 9, 2, 1, 3, 1],
+  [6, 4, 7, 2, 6, 4, 2, 3, 3, 7, 1, 5],
+  [8, 1, 2, 3, 2, 9, 1, 4, 2, 8, 4, 6],
+  [4, 6, 5, 1, 4, 1, 3, 1, 6, 9, 3, 7],
+  [7, 3, 8, 2, 6, 1, 4, 5, 4, 5, 3, 2]
 ]
 const cols = 4
 const row = i => Math.floor(i/cols)
@@ -36,7 +36,7 @@ function newPuzzle(){
   resetSelection()
   hint.disabled = false
   again.textContent = 'New puzzle ↻'
-  score.textContent = 'Try '+values[0]+' + '+values[1]+' in the top row.'
+  score.textContent = round === 0 ? 'Try 2 + 8 in the top row.' : 'Find a group that makes 10.'
 }
 function rectangle(a,b){
   const left=Math.min(col(a),col(b)), right=Math.max(col(a),col(b))
@@ -111,14 +111,20 @@ board.onlostpointercapture=e=>{
 }
 hint.onclick=()=>{
   resetSelection()
+  // Prefer tight boxes and allow cleared corners.
+  let best=null
   for(let a=0;a<values.length;a++){
     for(let b=a+1;b<values.length;b++){
-      if(values[a] && values[b] && rectangle(a,b).sum===10){
-        preview(a,b)
-        score.textContent='Draw the highlighted box.'
-        return
+      if(col(a)>col(b)) continue
+      const box=rectangle(a,b)
+      if(box.sum===10 && (!best || box.indices.length<best.size)){
+        best={a,b,size:box.indices.length}
       }
     }
+  }
+  if(best){
+    preview(best.a,best.b)
+    score.textContent="Draw the highlighted box."
   }
 }
 again.onclick=newPuzzle
