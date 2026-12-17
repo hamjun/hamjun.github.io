@@ -4,9 +4,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jun Ham — Software Engineer at Microsoft</title>
 <meta name="description" content="Jun Ham builds distributed systems and deployment tools for Azure Compute at Microsoft. Explore his experience, selected projects and résumé.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="mark.svg">
-<body id="top">
+<body id="top" class="dark">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="ms" viewBox="0 0 21 21"><path fill="#f25022" d="M0 0h10v10H0z"/><path fill="#7fba00" d="M11 0h10v10H11z"/><path fill="#00a4ef" d="M0 11h10v10H0z"/><path fill="#ffb900" d="M11 11h10v10H11z"/></symbol>
@@ -14,13 +14,13 @@
 </svg>
 <header><a href="#top" class="brand" aria-label="Jun Ham home">JH<span>.</span></a>
 <nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-<button id="theme" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button></header>
+<button id="theme" aria-label="Toggle dark mode" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button></header>
 <main>
 <section class="hero">
 <div><div class="eyebrow"><i></i> Software Engineer</div>
 <h1>Jun Ham<span>.</span></h1>
-<div class="role">Currently at <svg class="ms"><use href="#ms"/></svg> <strong>Microsoft</strong></div>
-<p>I build the systems that start services and roll out software updates across millions of Azure hosts and virtual machines.</p>
+<div class="role">Building Azure at <svg class="ms"><use href="#ms"/></svg> <strong>Microsoft</strong></div>
+<p>I help millions of Azure machines start up and stay up to date. My side projects are a little closer to home, like organizing volleyball games.</p>
 <div class="links"><a class="primary" href="Jun-Ham-Resume.pdf" target="_blank">View résumé <svg><use href="#arrow"/></svg></a>
 <a aria-label="GitHub" href="https://github.com/hamjun"><svg><use href="#git"/></svg></a>
 <a aria-label="LinkedIn" href="https://www.linkedin.com/in/ham-jun/"><svg viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4 9h3.4v11H4ZM4 5.6a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0ZM10 9v11h3.4v-5.6c0-3.2 3.7-3.5 3.7 0V20h3.4v-6.6c0-5.6-5.1-5.4-7.2-3V9Z"/></svg></a>
@@ -48,8 +48,8 @@ function setTheme(dark){
  document.body.classList.toggle('dark',dark)
  theme.setAttribute('aria-pressed',dark)
 }
-try{setTheme(localStorage.theme==='dark')}catch{}
-theme.onclick=()=>{setTheme(!document.body.classList.contains('dark'));try{localStorage.theme=document.body.className}catch{}}
+try{setTheme(localStorage.theme!=='light')}catch{}
+theme.onclick=()=>{setTheme(!document.body.classList.contains('dark'));try{localStorage.theme=document.body.className||'light'}catch{}}
 const photos=document.querySelectorAll('figure img')
 document.querySelectorAll('figure button').forEach(button=>button.onclick=()=>{
  photos.forEach(photo=>photo.hidden=!photo.hidden)
@@ -57,3 +57,5 @@ document.querySelectorAll('figure button').forEach(button=>button.onclick=()=>{
 })
 </script>
 </body></html>
+
+

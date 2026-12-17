@@ -63,3 +63,15 @@ summary{display:grid;grid-template-columns:34px 1fr 24px;gap:3px 14px}summary sv
 @media(max-width:390px){nav{gap:10px;font-size:12px}header,.links{gap:12px}.primary{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
+body.dark{--bg:#0e1020;--ink:#faf5ed;--sub:#bcbdd1;--accent:#ff977c;--line:#ffffff24;background:radial-gradient(ellipse 54% 530px at 79% 300px,#54377399,transparent),radial-gradient(ellipse 50% 600px at 6% 110px,#21326588,transparent),var(--bg)}
+.dark .primary{background:#ff997e;color:#161124}
+.dark .primary:hover{background:#ffb595}
+.dark i{box-shadow:0 0 16px #ff806a99,0 0 0 5px #ff977c18}
+.dark figure{box-shadow:0 24px 65px #08061899,0 0 0 1px #ffffff26}
+.dark b{background:#ffffff10}
+.dark h1{background:linear-gradient(115deg,#fff9ee 16%,#dfd5ff 78%);background-clip:text;color:transparent}
+.dark h1 span{color:var(--accent)}
+.dark #theme svg{display:none}
+.dark #theme:after{content:'☼';font:25px Arial}
+.dark .project svg,.dark summary:hover,.dark nav a:hover{color:#c3b3ff}
+@media(max-width:780px){body.dark{background:radial-gradient(ellipse 90% 400px at 85% 480px,#51336c88,transparent),radial-gradient(ellipse 90% 460px at 6% 70px,#21326599,transparent),var(--bg)}}
