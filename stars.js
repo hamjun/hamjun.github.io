@@ -1,51 +1,127 @@
 const board = document.querySelector('#board')
 const score = document.querySelector('#score')
 const again = document.querySelector('#again')
-let first, solved
-
-function newPuzzle() {
-  first = null
-  solved = false
-  score.textContent = 'Pick a star to start.'
-  board.replaceChildren()
-  // Plant a solvable two-by-two square, even if other answers also exist.
-  const values = Array.from({length:9}, () => 1 + Math.floor(Math.random()*8))
-  const origin = [0,1,3,4][Math.floor(Math.random()*4)]
-  const group = [1,2,3,4]
-  for (const offset of [0,1,3,4]) {
-    values[origin+offset] = group.splice(Math.floor(Math.random()*group.length),1)[0]
-  }
-  values.forEach((value,index) => {
-    const star = document.createElement('button')
-    star.textContent = value
-    star.setAttribute('aria-label', value + ', row ' + (1+Math.floor(index/3)) + ', column ' + (index%3+1))
-    star.onclick = () => choose(index)
-    board.append(star)
-  })
+const hint = document.querySelector('#hint')
+// Each layout has adjacent pairs and stays solvable after any legal rectangle.
+const puzzles = [
+  [2,8,1,9, 2,8,6,4, 4,6,7,3],
+  [7,3,8,2, 2,8,9,1, 4,6,5,5],
+  [9,1,9,1, 4,6,8,2, 4,6,7,3],
+  [4,6,7,3, 2,8,1,9, 6,4,9,1],
+  [7,3,4,6, 4,6,8,2, 2,8,9,1],
+  [1,9,6,4, 2,8,9,1, 2,8,3,7]
+]
+const cols = 4
+const row = i => Math.floor(i/cols)
+const col = i => i%cols
+let round = -1, values, cells, anchor, drag
+const frame = document.createElement('div')
+frame.id = 'selection'
+function resetSelection(){
+  anchor = drag = null
+  frame.hidden = true
+  cells.forEach(cell => cell.classList.remove('picked'))
 }
-function choose(index) {
-  if (solved) return
-  const cells = Array.from(board.children)
-  cells.forEach(cell => cell.className = '')
-  if (first === null) {
-    first = index
-    cells[index].className = 'picked'
-    score.textContent = 'Pick the opposite corner.'
+function newPuzzle(){
+  round = (round+1)%puzzles.length
+  values = puzzles[round].slice()
+  cells = values.map((value,i)=>{
+    const cell = document.createElement('button')
+    cell.textContent = value
+    cell.setAttribute('aria-label',value+', row '+(row(i)+1)+', column '+(col(i)+1))
+    cell.onclick = e => { if(e.detail===0) tap(i) }
+    return cell
+  })
+  board.replaceChildren(...cells,frame)
+  resetSelection()
+  hint.disabled = false
+  again.textContent = 'New puzzle ↻'
+  score.textContent = 'Try '+values[0]+' + '+values[1]+' in the top row.'
+}
+function rectangle(a,b){
+  const left=Math.min(col(a),col(b)), right=Math.max(col(a),col(b))
+  const top=Math.min(row(a),row(b)), bottom=Math.max(row(a),row(b))
+  const indices=[]
+  for(let y=top;y<=bottom;y++) for(let x=left;x<=right;x++) indices.push(y*cols+x)
+  return {indices, left, right, top, bottom, sum:indices.reduce((s,i)=>s+values[i],0)}
+}
+function preview(a,b){
+  const box=rectangle(a,b)
+  cells.forEach((cell,i)=>cell.classList.toggle('picked',box.indices.includes(i)))
+  frame.hidden=false
+  frame.style.gridArea=[box.top+1,box.left+1,box.bottom+2,box.right+2].join(' / ')
+  frame.classList.toggle('valid',box.sum===10)
+  score.textContent='Total: '+box.sum+' / 10'
+}
+function resolve(a,b){
+  const {indices,sum}=rectangle(a,b)
+  resetSelection()
+  if(sum!==10){
+    score.textContent='That’s '+sum+'. Try another pair!'
     return
   }
-  const left = Math.min(first%3,index%3), right = Math.max(first%3,index%3)
-  const top = Math.floor(Math.min(first,index)/3), bottom = Math.floor(Math.max(first,index)/3)
-  let sum = 0
-  for(let y=top;y<=bottom;y++) for(let x=left;x<=right;x++) {
-    const cell = cells[3*y+x]
-    sum += Number(cell.textContent)
-    cell.className = 'picked'
+  for(const i of indices){
+    values[i]=0
+    cells[i].disabled=true
   }
-  first = null
-  solved = sum === 10
-  score.textContent = solved ? 'Perfect ten! ✦' : 'That’s ' + sum + '. Try again!'
+  const left=values.filter(Boolean).length
+  score.textContent=left?'Perfect ten! '+left+' stars left.':'✦ You cleared every star! ✦'
+  if(!left){
+    hint.disabled=true
+    again.textContent='Play again ↻'
+    again.focus({preventScroll:true})
+  }
 }
-again.onclick = newPuzzle
+function tap(i){
+  if(!values.some(Boolean))return
+  if(anchor!==null) return resolve(anchor,i)
+  anchor=i
+  preview(i,i)
+  score.textContent=values[i]+' + ? = 10'
+}
+// Use the full cell, including the space outside the star, as a drag target.
+function at(e){
+  const r=board.getBoundingClientRect()
+  const x=Math.max(0,Math.min(3,Math.floor((e.clientX-r.left)*cols/r.width)))
+  const y=Math.max(0,Math.min(2,Math.floor((e.clientY-r.top)*3/r.height)))
+  return y*cols+x
+}
+board.onpointerdown=e=>{
+  if(drag || e.button!==0 || !values.some(Boolean))return
+  board.setPointerCapture(e.pointerId)
+  const start=at(e)
+  drag={id:e.pointerId,start}
+  preview(anchor??start,start)
+}
+board.onpointermove=e=>{
+  if(drag?.id===e.pointerId)preview(drag.start,at(e))
+}
+board.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return
+  const start=drag.start, end=at(e)
+  drag=null
+  if(start===end)tap(end)
+  else resolve(start,end)
+}
+board.onlostpointercapture=e=>{
+  if(drag?.id===e.pointerId) {
+    resetSelection()
+    score.textContent='Draw a box to make ten.'
+  }
+}
+hint.onclick=()=>{
+  resetSelection()
+  for(let a=0;a<values.length;a++){
+    for(let b=a+1;b<values.length;b++){
+      if(values[a] && values[b] && rectangle(a,b).sum===10){
+        preview(a,b)
+        score.textContent='Draw the highlighted box.'
+        return
+      }
+    }
+  }
+}
+again.onclick=newPuzzle
 newPuzzle()
 
 // Only show the fixed US store URL once Apple returns this app publicly.
@@ -65,4 +141,5 @@ async function checkListing() {
   }
 }
 checkListing()
+
 

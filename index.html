@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jun Ham — Software Engineer at Microsoft</title>
 <meta name="description" content="Jun Ham builds distributed systems and deployment tools for Azure Compute at Microsoft. Explore his experience, selected projects and résumé.">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="icon" href="mark.svg">
 <body id="top" class="dark">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -66,11 +66,11 @@
 <div class="sky">
 <div><h3>Can you make ten?</h3>
 <p>Counting Stars is my puzzle game about finding groups of stars that add up to ten. Here’s a little round to try.</p>
-<p>Tap two opposite corners of a box. Count every number inside, including the corners.</p>
+<p>Drag a box around stars that add up to 10, or tap two corners. Start with a pair side by side and clear the whole sky.</p>
 <a hidden id="store" href="https://apps.apple.com/us/app/id6836233886">Download on the App Store ↗</a></div>
 <div class="preview"><div id="board" role="group" aria-label="Counting Stars sample puzzle"></div>
 <div id="score" role="status">Pick a star to start.</div>
-<button id="again">New puzzle ↻</button></div>
+<button id="hint">Hint</button><button id="again">New puzzle ↻</button></div>
 </div></section>
 <section class="split" id="contact"><h2>Contact<span>.</span></h2><div><a class="project" href="mailto:hamjun7@gmail.com">hamjun7@gmail.com <svg><use href="#arrow"/></svg></a></div></section>
 </main><footer>© Jun Ham <a href="#top">Back to top ↑</a></footer>
@@ -96,8 +96,9 @@ document.querySelectorAll('figure button').forEach(button=>button.onclick=()=>{
  document.querySelector('figcaption span').textContent=photos[0].hidden?'02 / 02':'01 / 02'
 })
 </script>
-<script src="stars.js?v=4"></script>
+<script src="stars.js?v=6"></script>
 </body></html>
+
 
 
 
